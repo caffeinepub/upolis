@@ -1,0 +1,523 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Upolis premium dark-theme menswear e-commerce (frontend)",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Set up client-side routing and shared layout for all required pages with consistent navigation.",
+      "acceptanceCriteria": [
+        "Users can navigate to Home, Shop, Product Detail (by product id/slug), About Us, Contact Us, Login/Signup, Cart, and Checkout from a consistent header/nav.",
+        "All routes render without console errors and are mobile-responsive."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "create",
+          "description": "Create the app shell with client-side routing for Home, Shop, Product Detail, About, Contact, Login/Signup, Cart, and Checkout; include a shared layout wrapper (header/footer) and route wiring (including a dynamic route param for product id/slug)."
+        },
+        {
+          "path": "frontend/src/components/layout/AppLayout.tsx",
+          "operation": "create",
+          "description": "Create a layout component that renders the consistent header/nav and footer across routes; use shadcn-ui building blocks (e.g., navigation, buttons, sheet/drawer for mobile menu) to ensure responsiveness. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/layout/HeaderNav.tsx",
+          "operation": "create",
+          "description": "Implement the responsive header with navigation links (Home, Shop, About, Contact, Cart, Login/Account) and shared actions (wishlist indicator if applicable); use shadcn-ui components for accessible menus and mobile navigation patterns. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/layout/Footer.tsx",
+          "operation": "create",
+          "description": "Implement a minimal premium footer used across the app (brand, basic links, newsletter prompt anchor, small print) consistent with the dark theme."
+        },
+        {
+          "path": "frontend/src/pages/HomePage.tsx",
+          "operation": "create",
+          "description": "Create the Home page route component and wire it into the router (via App.tsx)."
+        },
+        {
+          "path": "frontend/src/pages/ShopPage.tsx",
+          "operation": "create",
+          "description": "Create the Shop page route component and wire it into the router (via App.tsx)."
+        },
+        {
+          "path": "frontend/src/pages/ProductDetailPage.tsx",
+          "operation": "create",
+          "description": "Create the Product Detail route component (dynamic route by id/slug) and wire it into the router (via App.tsx)."
+        },
+        {
+          "path": "frontend/src/pages/AboutPage.tsx",
+          "operation": "create",
+          "description": "Create the About Us page route component and wire it into the router (via App.tsx)."
+        },
+        {
+          "path": "frontend/src/pages/ContactPage.tsx",
+          "operation": "create",
+          "description": "Create the Contact Us page route component and wire it into the router (via App.tsx)."
+        },
+        {
+          "path": "frontend/src/pages/AuthPage.tsx",
+          "operation": "create",
+          "description": "Create the Login/Signup page route component for Internet Identity sign-in/sign-out and wire it into the router (via App.tsx)."
+        },
+        {
+          "path": "frontend/src/pages/CartPage.tsx",
+          "operation": "create",
+          "description": "Create the Cart page route component and wire it into the router (via App.tsx)."
+        },
+        {
+          "path": "frontend/src/pages/CheckoutPage.tsx",
+          "operation": "create",
+          "description": "Create the Checkout page route component and wire it into the router (via App.tsx)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Implement a premium, minimal dark theme and apply consistent styling, spacing, typography, and motion across the app.",
+      "acceptanceCriteria": [
+        "Theme uses a dark background with black/charcoal surfaces, white text accents, and a single restrained accent color (avoid blue/purple unless explicitly requested; use the provided steel accent if needed).",
+        "Typography clearly distinguishes the Upolis brand name in headers/hero with bold styling.",
+        "Product cards are visually clean and consistent (image, name, price, quick actions), with hover/focus states and smooth transitions.",
+        "Layout adapts properly for mobile, tablet, and desktop breakpoints."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "create",
+          "description": "Create global styles and theme tokens for a premium dark UI (background/surfaces/typography/accent), ensure visible focus states and consistent spacing defaults; avoid modifying any files under frontend/src/components/ui."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Adjust/extend Tailwind theme tokens as needed for the Upolis dark palette and typography scale (keeping a restrained accent); ensure responsive container and animation utilities support subtle motion."
+        },
+        {
+          "path": "frontend/src/components/commerce/ProductCard.tsx",
+          "operation": "create",
+          "description": "Create a clean, consistent product card component (image, name, price/discount, quick add-to-cart, wishlist toggle) with premium hover/focus states; use shadcn-ui primitives where helpful for buttons/badges. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/common/SectionHeading.tsx",
+          "operation": "create",
+          "description": "Create a reusable section heading pattern to keep typography consistent across pages (one clear H1 per page, consistent H2/H3 styling)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Provide sample menswear product catalog data in the frontend and make it usable for Shop and Product Detail views.",
+      "acceptanceCriteria": [
+        "At least 8–12 products exist across shirts, t-shirts, jeans, and jackets.",
+        "Each product has a stable id/slug usable for product detail routing.",
+        "Product data includes sizes and pricing, and at least one product demonstrates a discount/offer field."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/data/sampleCatalog.ts",
+          "operation": "create",
+          "description": "Add a sample catalog (8–12 menswear products across shirts, t-shirts, jeans, jackets) including stable id/slug, name, category, description, price, sizes, image references, and at least one discount/offer field."
+        },
+        {
+          "path": "frontend/src/lib/catalog.ts",
+          "operation": "create",
+          "description": "Add catalog utility functions to normalize/bridge sample catalog items with backend types (Product/ProductId) and support lookup by id/slug for routing."
+        },
+        {
+          "path": "frontend/src/hooks/useProducts.ts",
+          "operation": "create",
+          "description": "Create a React Query hook that loads products for browsing: prefer backend getAllProducts when available, with a safe fallback to sampleCatalog for development/demo continuity."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Build the Home page sections (hero, discount strip, featured products, categories, size guide, newsletter signup, footer).",
+      "acceptanceCriteria": [
+        "Home hero prominently displays “Upolis” and the slogan “Crafted for the Modern Man”.",
+        "Discount banner is visible and styled to match the premium dark theme.",
+        "Featured products render from the sample catalog.",
+        "Newsletter signup collects an email in the UI and shows a success state (no external email service required)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/HomePage.tsx",
+          "operation": "modify",
+          "description": "Implement Home page sections: hero (using the generated hero banner asset), discount/offer strip, featured products (from catalog hook), category tiles, size guide callout, newsletter signup with client-side success state, and footer usage."
+        },
+        {
+          "path": "frontend/src/components/home/Hero.tsx",
+          "operation": "create",
+          "description": "Create the hero section that prominently displays the Upolis wordmark and slogan and uses the generated hero banner background."
+        },
+        {
+          "path": "frontend/src/components/home/DiscountStrip.tsx",
+          "operation": "create",
+          "description": "Create a premium discount/offer strip component consistent with the dark theme and subtle motion."
+        },
+        {
+          "path": "frontend/src/components/home/FeaturedProducts.tsx",
+          "operation": "create",
+          "description": "Create a featured products section using ProductCard and catalog data."
+        },
+        {
+          "path": "frontend/src/components/home/CategoryTiles.tsx",
+          "operation": "create",
+          "description": "Create category tiles for shirts, t-shirts, jeans, jackets that navigate to Shop with preselected category filter."
+        },
+        {
+          "path": "frontend/src/components/home/SizeGuideCallout.tsx",
+          "operation": "create",
+          "description": "Create a size guide callout block that links to/open the size guide UI pattern used elsewhere."
+        },
+        {
+          "path": "frontend/src/components/home/NewsletterSignup.tsx",
+          "operation": "create",
+          "description": "Create a newsletter signup UI (email input + submit) with client-side validation and a success confirmation state; use shadcn-ui form primitives where helpful. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/public/assets/generated/upolis-hero-banner.dim_1920x800.png",
+          "operation": "create",
+          "description": "Add generated hero banner asset and reference it from the Home hero. Use exactly this file path and filename in the UI wiring."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Build the Shop page with product grid, client-side filters (price/size/category), and search.",
+      "acceptanceCriteria": [
+        "Shop grid renders all products and updates when filters/search change.",
+        "Users can filter by category, size, and price range; clearing filters restores the full list.",
+        "Search filters products by name (and optionally category/description) without page reload.",
+        "Product cards include a clear path to product details and quick add-to-cart and wishlist actions."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/ShopPage.tsx",
+          "operation": "modify",
+          "description": "Implement Shop product grid using ProductCard and a filter/search sidebar/topbar; support category/size/price filters, clear filters, and search without reload; read initial filter state from URL when navigated from category tiles."
+        },
+        {
+          "path": "frontend/src/components/shop/ShopFilters.tsx",
+          "operation": "create",
+          "description": "Create filter UI for category, size, and price range with clear/reset; use shadcn-ui form controls (select/checkbox/slider) for accessible inputs. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/shop/ShopSearch.tsx",
+          "operation": "create",
+          "description": "Create a search input component that filters products by name (and optionally category/description) client-side with debounced updates."
+        },
+        {
+          "path": "frontend/src/lib/filtering.ts",
+          "operation": "create",
+          "description": "Add pure utility functions to apply search + filters (category, size, price) to the loaded product list; include helpers for deriving min/max prices and active filter chips."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Build Product Detail with gallery, size selection and size guide, add-to-cart, wishlist toggle, and reviews UI.",
+      "acceptanceCriteria": [
+        "Product detail shows a gallery with at least 2 images per product (where available) and supports basic thumbnail switching.",
+        "User must select a size (when applicable) before adding to cart; UI shows validation feedback if missing.",
+        "Size chart/guide is accessible from the product page (modal/accordion acceptable).",
+        "Reviews section renders a list of reviews and allows adding a new review when logged in (or shows a prompt to log in)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/ProductDetailPage.tsx",
+          "operation": "modify",
+          "description": "Implement product detail view: load product by route param (id/slug), show gallery with thumbnail switching, size selection with validation, add-to-cart, wishlist toggle, size guide access, and reviews section with gated add-review when authenticated."
+        },
+        {
+          "path": "frontend/src/components/product/ImageGallery.tsx",
+          "operation": "create",
+          "description": "Create an image gallery component supporting at least 2 images per product (when available) with thumbnail switching and keyboard-accessible controls."
+        },
+        {
+          "path": "frontend/src/components/product/SizeSelector.tsx",
+          "operation": "create",
+          "description": "Create a size selection component with required validation messaging; use shadcn-ui toggle/radio-style controls for accessible selection. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/product/SizeGuideModal.tsx",
+          "operation": "create",
+          "description": "Create a size chart/guide UI (modal or accordion) accessible from product detail (and reusable from Home callout); use shadcn-ui dialog/accordion components. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/product/ReviewsPanel.tsx",
+          "operation": "create",
+          "description": "Create reviews list and add-review form UI; when unauthenticated, show a clear prompt to log in instead of allowing submission; use shadcn-ui form primitives for inputs and rating control UI. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useProduct.ts",
+          "operation": "create",
+          "description": "Create a hook to load a single product by id/slug, bridging backend getProduct where applicable and fallback to sample catalog lookup."
+        },
+        {
+          "path": "frontend/src/hooks/useReviews.ts",
+          "operation": "create",
+          "description": "Create hooks for reading product reviews and submitting a new review using backend capabilities when authenticated; handle authorization failures gracefully with user-facing messaging."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Implement Cart and Checkout UI flows with quantity updates, totals, demo payment step, and order confirmation state.",
+      "acceptanceCriteria": [
+        "Users can add items to cart, view cart contents, update quantities, remove items, and see subtotal/discount/total calculation.",
+        "Checkout includes shipping/contact form fields and an order review step.",
+        "Payment step is clearly labeled as a demo/simulated integration (no real external payment API calls required).",
+        "Upon “Place order” (demo), the UI shows an order confirmation state and clears or archives the cart appropriately."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/state/cart.ts",
+          "operation": "create",
+          "description": "Create cart state helpers (derive line totals, subtotal, discounts, total) and normalization utilities that combine cart items with product data for display."
+        },
+        {
+          "path": "frontend/src/hooks/useCart.ts",
+          "operation": "create",
+          "description": "Create cart hooks for reading and mutating cart using backend capabilities when authenticated; provide an unauthenticated behavior that prompts login for cart actions that require persistence."
+        },
+        {
+          "path": "frontend/src/pages/CartPage.tsx",
+          "operation": "modify",
+          "description": "Implement cart UI: list items, quantity stepper, remove, order summary with subtotal/discount/total, and proceed-to-checkout CTA; show login prompts when required by auth gating."
+        },
+        {
+          "path": "frontend/src/pages/CheckoutPage.tsx",
+          "operation": "modify",
+          "description": "Implement checkout: shipping/contact form with validation, order review, demo payment step UI clearly labeled as simulated, and order confirmation state; clear/refresh cart state after successful demo order placement."
+        },
+        {
+          "path": "frontend/src/components/checkout/DemoPaymentStep.tsx",
+          "operation": "create",
+          "description": "Create a simulated Stripe/Razorpay-style payment UI step with explicit demo labeling and no external API calls."
+        },
+        {
+          "path": "frontend/src/components/checkout/OrderConfirmation.tsx",
+          "operation": "create",
+          "description": "Create an order confirmation panel/state used after placing a demo order, including a clear next action back to Shop/Home."
+        },
+        {
+          "path": "frontend/src/components/commerce/AddToCartButton.tsx",
+          "operation": "create",
+          "description": "Create a reusable add-to-cart action component used from ProductCard and Product Detail; integrate size requirements where applicable and show auth prompts when needed; use shadcn-ui button/toast patterns if available. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "Implement authenticated wishlist behavior with toggle actions and consistent wishlist state across the app.",
+      "acceptanceCriteria": [
+        "Wishlist toggle is available on product cards and on product detail.",
+        "Wishlist persists per user session/account (not just per page refresh).",
+        "Wishlist state displays consistently after navigation and reload (when logged in)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useWishlist.ts",
+          "operation": "create",
+          "description": "Create wishlist hooks to load wishlist and toggle add/remove using backend capabilities; ensure the wishlist is keyed to authenticated identity and rehydrates after reload/re-login; handle authorization errors with a login prompt."
+        },
+        {
+          "path": "frontend/src/components/commerce/WishlistToggle.tsx",
+          "operation": "create",
+          "description": "Create a wishlist toggle control (card and detail variants) that reflects current wishlist state and prompts login when unauthenticated; use shadcn-ui button/tooltip primitives if helpful. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/commerce/ProductCard.tsx",
+          "operation": "modify",
+          "description": "Wire WishlistToggle into product cards and ensure state is consistent while navigating between Shop/Home/Product Detail."
+        },
+        {
+          "path": "frontend/src/pages/ProductDetailPage.tsx",
+          "operation": "modify",
+          "description": "Wire WishlistToggle into Product Detail and ensure the toggle state matches the global wishlist state after navigation/reload (when logged in)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "summary": "Add Internet Identity login/signup UI and connect auth state to protected actions (wishlist, reviews, checkout/order placement).",
+      "acceptanceCriteria": [
+        "Login/Signup page provides Internet Identity sign-in/sign-out.",
+        "When not authenticated, attempting to wishlist, review, or checkout shows a clear prompt to log in (or redirects to Login/Signup).",
+        "After login, the app reflects authenticated state in the header (e.g., account menu / sign out)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/AuthPage.tsx",
+          "operation": "modify",
+          "description": "Implement Internet Identity sign-in/sign-out UI using the existing useInternetIdentity hook; connect to user profile setup flow as required by the authorization component. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/auth/AuthButton.tsx",
+          "operation": "create",
+          "description": "Create a reusable login/logout button component for header and Auth page using useInternetIdentity; clear React Query cache on logout as recommended by the authorization component. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/auth/ProfileSetupModal.tsx",
+          "operation": "create",
+          "description": "Implement first-login profile setup modal (ask for user name; optional email) per the authorization component guidance; prevent modal flash by following the recommended loading gating. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useUserProfile.ts",
+          "operation": "create",
+          "description": "Create React Query hooks for getCallerUserProfile/saveCallerUserProfile and current user role; follow the authorization component guidance about actor dependency and loading states. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/layout/HeaderNav.tsx",
+          "operation": "modify",
+          "description": "Reflect authenticated state in the header (show account name from user profile and sign out), and wire the AuthButton; ensure attempts to access protected actions route/prompt to Login/Signup."
+        },
+        {
+          "path": "frontend/src/components/common/RequireAuthAction.tsx",
+          "operation": "create",
+          "description": "Create a small wrapper/helper component for protected actions (wishlist, review submission, checkout/place order) that either runs the action when authenticated or prompts/redirects to Login/Signup."
+        }
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "summary": "Create the About Us page with concise, premium brand story content in the global layout style.",
+      "acceptanceCriteria": [
+        "About page includes brand story, mission, and a short positioning statement aligned with minimal, premium menswear.",
+        "Page uses the global theme and responsive layout."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/AboutPage.tsx",
+          "operation": "modify",
+          "description": "Implement About Us page content (brand story, mission, positioning) with premium minimal tone, semantic headings, and responsive layout consistent with the global theme."
+        }
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "summary": "Create Contact Us page with validated contact form and a responsive map placeholder section.",
+      "acceptanceCriteria": [
+        "Contact form includes name, email, message fields and validates required inputs.",
+        "Submitting shows a success state without requiring external email services.",
+        "Map placeholder is visually present and responsive (clearly labeled as placeholder)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/ContactPage.tsx",
+          "operation": "modify",
+          "description": "Implement Contact Us page with name/email/message fields, client-side required validation, submit success state (UI-only), and a responsive, clearly labeled non-interactive map placeholder section; use shadcn-ui form components as appropriate. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/lib/validation.ts",
+          "operation": "create",
+          "description": "Add small client-side validation helpers (required fields, email format) reused by Contact and Checkout forms."
+        }
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "summary": "Add SEO-friendly structure and accessibility: titles/meta descriptions, semantic headings, and keyboard-navigable components.",
+      "acceptanceCriteria": [
+        "Each route sets a meaningful document title (e.g., “Upolis | Shop”, “Upolis | Cart”).",
+        "Pages use semantic heading hierarchy (one H1 per page) and accessible form labels.",
+        "Core interactive elements (buttons, toggles, modals) are keyboard navigable with visible focus states."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/lib/seo.ts",
+          "operation": "create",
+          "description": "Create a lightweight SEO utility (e.g., a hook) to set document.title and a meta description per route without introducing new routes; ensure it is called from each page component."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Ensure routing setup supports per-page SEO calls (e.g., pages call the SEO hook) and that navigation landmarks/skip patterns are accessible."
+        },
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Ensure global focus-visible styles and accessible defaults for interactive elements (buttons, links, inputs, dialogs) consistent with the premium dark theme."
+        },
+        {
+          "path": "frontend/src/pages/HomePage.tsx",
+          "operation": "modify",
+          "description": "Add semantic headings (single H1) and invoke the SEO utility for title/meta description."
+        },
+        {
+          "path": "frontend/src/pages/ShopPage.tsx",
+          "operation": "modify",
+          "description": "Add semantic headings (single H1) and invoke the SEO utility for title/meta description."
+        },
+        {
+          "path": "frontend/src/pages/ProductDetailPage.tsx",
+          "operation": "modify",
+          "description": "Add semantic headings (single H1) and invoke the SEO utility for title/meta description (include product name in title)."
+        },
+        {
+          "path": "frontend/src/pages/AboutPage.tsx",
+          "operation": "modify",
+          "description": "Add semantic headings (single H1) and invoke the SEO utility for title/meta description."
+        },
+        {
+          "path": "frontend/src/pages/ContactPage.tsx",
+          "operation": "modify",
+          "description": "Add semantic headings (single H1), accessible labels, and invoke the SEO utility for title/meta description."
+        },
+        {
+          "path": "frontend/src/pages/AuthPage.tsx",
+          "operation": "modify",
+          "description": "Add semantic headings (single H1), accessible labels, and invoke the SEO utility for title/meta description."
+        },
+        {
+          "path": "frontend/src/pages/CartPage.tsx",
+          "operation": "modify",
+          "description": "Add semantic headings (single H1) and invoke the SEO utility for title/meta description."
+        },
+        {
+          "path": "frontend/src/pages/CheckoutPage.tsx",
+          "operation": "modify",
+          "description": "Add semantic headings (single H1), accessible labels, and invoke the SEO utility for title/meta description."
+        }
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "summary": "Implement Upolis wordmark styling, use the provided slogan, and include a static 'U' monogram asset in prominent UI locations.",
+      "acceptanceCriteria": [
+        "The slogan “Crafted for the Modern Man” is used in the hero and/or brand areas.",
+        "A monogram asset is present and used in at least one prominent location (e.g., header/footer).",
+        "Brand styling remains minimal and premium (no overly decorative logo effects)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/public/assets/generated/upolis-monogram.dim_512x512.png",
+          "operation": "create",
+          "description": "Add generated monogram asset and reference it from the header and/or footer brand area. Use exactly this file path and filename in the UI wiring."
+        },
+        {
+          "path": "frontend/src/components/brand/Wordmark.tsx",
+          "operation": "create",
+          "description": "Create a bold, minimal wordmark component for “Upolis” (typography treatment) and include the slogan usage where appropriate (hero/brand areas)."
+        },
+        {
+          "path": "frontend/src/components/layout/HeaderNav.tsx",
+          "operation": "modify",
+          "description": "Wire the Wordmark and the monogram asset into the header brand area; ensure the brand presentation remains minimal and premium."
+        },
+        {
+          "path": "frontend/src/components/layout/Footer.tsx",
+          "operation": "modify",
+          "description": "Optionally reuse the monogram and/or wordmark in the footer to reinforce branding while keeping the layout minimal."
+        },
+        {
+          "path": "frontend/src/components/home/Hero.tsx",
+          "operation": "modify",
+          "description": "Ensure the slogan “Crafted for the Modern Man” is shown prominently in the hero (and/or adjacent brand area) with premium typography."
+        }
+      ]
+    }
+  ]
+}

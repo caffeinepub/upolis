@@ -1,0 +1,306 @@
+{
+  "kind": "build_request",
+  "title": "Upolis premium dark-theme menswear e-commerce site (pages, catalog, cart, wishlist, checkout, II auth)",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create the Upolis app information architecture and client-side routing for these pages: Home, Shop, Product Detail, About Us, Contact Us, Login/Signup, Cart, Checkout.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2",
+          "msg-4"
+        ],
+        "quotes": [
+          "Website pages needed:\nHome page...\nShop page...\nProduct detail page...\nAbout Us page...\nContact Us page...\nLogin / Signup\nCart & Checkout"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Users can navigate to Home, Shop, Product Detail (by product id/slug), About Us, Contact Us, Login/Signup, Cart, and Checkout from a consistent header/nav.",
+        "All routes render without console errors and are mobile-responsive."
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Implement a coherent, premium, minimal, masculine visual theme for Upolis and apply it consistently across all pages (dark UI, clean spacing, bold brand wordmark, subtle motion).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2",
+          "msg-4"
+        ],
+        "quotes": [
+          "The brand style should be minimal, classy, premium, and masculine.",
+          "Design requirements:\nDark theme with black, charcoal grey, and white accents\nBold typography for brand name “Upolis”\nClean product cards\nSmooth animations and hover effects\nFully responsive for mobile"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Theme uses a dark background with black/charcoal surfaces, white text accents, and a single restrained accent color (avoid blue/purple unless explicitly requested; use the provided steel accent if needed).",
+        "Typography clearly distinguishes the Upolis brand name in headers/hero with bold styling.",
+        "Product cards are visually clean and consistent (image, name, price, quick actions), with hover/focus states and smooth transitions.",
+        "Layout adapts properly for mobile, tablet, and desktop breakpoints."
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Add sample product catalog data for men’s clothing (shirts, t-shirts, jeans, jackets) including: id/slug, name, category, description, price, sizes available, images, and optional discount/offer fields.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2",
+          "msg-4"
+        ],
+        "quotes": [
+          "Also provide:\nSample product data (shirts, t-shirts, jeans, jackets)"
+        ]
+      },
+      "acceptanceCriteria": [
+        "At least 8–12 products exist across shirts, t-shirts, jeans, and jackets.",
+        "Each product has a stable id/slug usable for product detail routing.",
+        "Product data includes sizes and pricing, and at least one product demonstrates a discount/offer field."
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Build the Home page with: hero banner + brand tagline, discount banner/offer strip, featured products, category tiles, size guide callout, newsletter signup, and footer.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2",
+          "msg-4"
+        ],
+        "quotes": [
+          "Home page (hero banner, brand tagline, featured products, categories, offers)",
+          "Features:\n... Discount banner\nNewsletter signup",
+          "HOMEPAGE SECTIONS\nHero...\nDiscount banner\nFeatured products\nCategories\nSize guide block\nNewsletter signup\nFooter"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Home hero prominently displays “Upolis” and the slogan “Crafted for the Modern Man”.",
+        "Discount banner is visible and styled to match the premium dark theme.",
+        "Featured products render from the sample catalog.",
+        "Newsletter signup collects an email in the UI and shows a success state (no external email service required)."
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Build the Shop page with a product grid and functional client-side filters for price range, size, and category, plus product search.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2",
+          "msg-4"
+        ],
+        "quotes": [
+          "Shop page (product grid with filters: price, size, category)",
+          "Features:\n... Product search"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Shop grid renders all products and updates when filters/search change.",
+        "Users can filter by category, size, and price range; clearing filters restores the full list.",
+        "Search filters products by name (and optionally category/description) without page reload.",
+        "Product cards include a clear path to product details and quick add-to-cart and wishlist actions."
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Build the Product Detail page with an image gallery, size selection, size chart/size guide, add-to-cart, wishlist toggle, and reviews UI.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2",
+          "msg-4"
+        ],
+        "quotes": [
+          "Product detail page (image gallery, size chart, add to cart, reviews)",
+          "Features:\nAdd to cart\nWishlist\nSize guide"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Product detail shows a gallery with at least 2 images per product (where available) and supports basic thumbnail switching.",
+        "User must select a size (when applicable) before adding to cart; UI shows validation feedback if missing.",
+        "Size chart/guide is accessible from the product page (modal/accordion acceptable).",
+        "Reviews section renders a list of reviews and allows adding a new review when logged in (or shows a prompt to log in)."
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Implement Cart and Checkout flows: add to cart from Shop and Product Detail, cart quantity updates/removals, order summary, and a demo payment step (Stripe or Razorpay simulated UI).",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2",
+          "msg-4"
+        ],
+        "quotes": [
+          "Features:\nAdd to cart",
+          "Cart & Checkout",
+          "Payment integration: Razorpay / Stripe (demo)"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Users can add items to cart, view cart contents, update quantities, remove items, and see subtotal/discount/total calculation.",
+        "Checkout includes shipping/contact form fields and an order review step.",
+        "Payment step is clearly labeled as a demo/simulated integration (no real external payment API calls required).",
+        "Upon “Place order” (demo), the UI shows an order confirmation state and clears or archives the cart appropriately."
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "text": "Add Wishlist functionality tied to the authenticated user: users can add/remove products from wishlist and view wishlist state across the app.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2",
+          "msg-4"
+        ],
+        "quotes": [
+          "Features:\nWishlist"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Wishlist toggle is available on product cards and on product detail.",
+        "Wishlist persists per user session/account (not just per page refresh).",
+        "Wishlist state displays consistently after navigation and reload (when logged in)."
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "text": "Implement Login/Signup using Internet Identity and connect authentication state to protected actions (e.g., wishlist persistence, posting reviews, placing an order).",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2",
+          "msg-4"
+        ],
+        "quotes": [
+          "Login / Signup"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Login/Signup page provides Internet Identity sign-in/sign-out.",
+        "When not authenticated, attempting to wishlist, review, or checkout shows a clear prompt to log in (or redirects to Login/Signup).",
+        "After login, the app reflects authenticated state in the header (e.g., account menu / sign out)."
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "text": "Create About Us page content for the brand story of Upolis in a concise, premium tone and matching layout style.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2",
+          "msg-4"
+        ],
+        "quotes": [
+          "About Us page (brand story of Upolis)"
+        ]
+      },
+      "acceptanceCriteria": [
+        "About page includes brand story, mission, and a short positioning statement aligned with minimal, premium menswear.",
+        "Page uses the global theme and responsive layout."
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "text": "Create Contact Us page with a functional contact form (client-side validation) and a map placeholder section (non-interactive).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2",
+          "msg-4"
+        ],
+        "quotes": [
+          "Contact Us page (form + map placeholder)"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Contact form includes name, email, message fields and validates required inputs.",
+        "Submitting shows a success state without requiring external email services.",
+        "Map placeholder is visually present and responsive (clearly labeled as placeholder)."
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "text": "Add SEO-friendly structure: per-page titles and meta descriptions, semantic headings, and accessible navigation/components.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2",
+          "msg-4"
+        ],
+        "quotes": [
+          "Also provide:\nSEO-friendly structure"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Each route sets a meaningful document title (e.g., “Upolis | Shop”, “Upolis | Cart”).",
+        "Pages use semantic heading hierarchy (one H1 per page) and accessible form labels.",
+        "Core interactive elements (buttons, toggles, modals) are keyboard navigable with visible focus states."
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "text": "Use the provided brand slogan and implement a simple, bold wordmark treatment for “Upolis”, and include a basic “U” monogram concept in the UI (as a static asset).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2",
+          "msg-3",
+          "msg-4"
+        ],
+        "quotes": [
+          "Logo idea and brand slogan for Upolis",
+          "Slogan: Crafted for the Modern Man",
+          "Logo idea: Bold uppercase “UPOLIS” with clean geometric spacing. Simple U monogram that forms a shield‑like shape."
+        ]
+      },
+      "acceptanceCriteria": [
+        "The slogan “Crafted for the Modern Man” is used in the hero and/or brand areas.",
+        "A monogram asset is present and used in at least one prominent location (e.g., header/footer).",
+        "Brand styling remains minimal and premium (no overly decorative logo effects)."
+      ]
+    },
+    {
+      "id": "REQ-14",
+      "text": "Persist core commerce state in the Motoko backend actor: product catalog read APIs, user cart, wishlist, reviews, and demo orders; ensure data survives page reloads for authenticated users.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2",
+          "msg-4"
+        ],
+        "quotes": [
+          "Features:\nAdd to cart\nWishlist\n... reviews",
+          "Backend: optional"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend exposes query/update methods to: list products, get product by id/slug, manage cart items, manage wishlist, add/list reviews, create/list demo orders.",
+        "User-specific data (cart/wishlist/orders/reviews) is keyed by authenticated principal.",
+        "After refresh and re-login, wishlist/cart/orders are restored from backend state."
+      ]
+    }
+  ],
+  "constraints": [
+    "Frontend must not modify files under frontend/src/components/ui and other immutable paths listed in SYSTEM_CONTEXT.",
+    "Backend must remain a single Motoko actor in backend/main.mo; only add migration.mo if an upgrade of existing stable state is required.",
+    "No external databases or third-party auth providers; only Internet Identity for authentication.",
+    "Demo payment integration must not rely on external Stripe/Razorpay API calls or secret keys."
+  ],
+  "nonGoals": [
+    "Real payment processing, settlement, webhooks, or PCI-compliant storage of payment details.",
+    "Real-time features (live chat, WebSockets).",
+    "Third-party email sending for newsletter or contact submissions (UI-only capture is sufficient).",
+    "Full admin dashboard for managing products and orders (not requested)."
+  ],
+  "imageRequirements": {
+    "required": [
+      "Minimal shield-like 'U' monogram mark in white on transparent background (upolis-monogram.dim_512x512.png)",
+      "Wide dark hero banner with subtle fabric/texture and minimal lighting, no text (upolis-hero-banner.dim_1920x800.png)"
+    ],
+    "edits": []
+  }
+}

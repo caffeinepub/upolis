@@ -1,0 +1,6 @@
+{
+  "frontend/src/pages/AuthPage.tsx": "Authentication page that displays login/logout interface using Internet Identity and shows user profile information when authenticated.",
+  "frontend/src/pages/ProductDetailPage.tsx": "Product detail page that displays product information, image gallery, size selection, reviews, and add-to-cart/wishlist actions with proper handling of undefined route parameters and correct import paths.",
+  "frontend/src/components/commerce/WishlistToggle.tsx": "Reusable wishlist toggle button component that allows authenticated users to add/remove products from their wishlist with visual feedback.",
+  "frontend/src/index.css": "Global stylesheet with Tailwind directives, CSS custom properties for light/dark theme color tokens, and base styling including focus states and custom scrollbar for the Upolis dark theme."
+}

@@ -1,0 +1,96 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-11T14:38:08.903Z",
+  "summary": "The diff implements core routing, a dark theme wrapper, several Home/commerce UI components (hero, discount strip, featured products, category tiles, newsletter, size guide callout), wishlist toggle and add-to-cart UI gated by Internet Identity, and starts a Motoko backend with in-canister commerce data structures plus a small sample catalog. However, the sample catalog currently includes only 4 products (not the required 8–12). The diff also introduces user profile setup functionality and some external/referral footer content that were not requested.",
+  "missing_requirements": [
+    {
+      "id": "REQ-3",
+      "requirement": "Provide 8–12 sample products across shirts, t-shirts, jeans, and jackets, each with stable id/slug, sizes, images, and at least one discount/offer.",
+      "reason": "The backend sample catalog initialization shown adds only 4 products (IDs 1–4). This does not meet the minimum 8–12 product requirement.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "User profile setup flow (modal prompting for name/email) and related user profile persistence hooks/state.",
+      "reason": "BuildRequest requirements focus on catalog, cart, wishlist, checkout, reviews, routing, theme, and Internet Identity auth. A separate user profile setup/persistence feature is not requested.",
+      "evidence": [
+        "frontend/src/components/auth/ProfileSetupModal.tsx",
+        "frontend/src/components/layout/AppLayout.tsx",
+        "backend/main.mo"
+      ]
+    },
+    {
+      "description": "Footer includes an outbound marketing/referral link to caffeine.ai with UTM parameters derived from window.location.",
+      "reason": "No requirement requests third-party referral/marketing links in the footer; this is unrelated to requested e-commerce functionality and brand pages.",
+      "evidence": [
+        "frontend/src/components/layout/Footer.tsx"
+      ]
+    },
+    {
+      "description": "Backend authorization/access-control mixin integration.",
+      "reason": "The backend requirements specify persistence and APIs keyed by authenticated principal via Internet Identity; explicit access-control/mixin authorization modules are not mentioned as requirements.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    }
+  ],
+  "confidence": 0.74,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/auth/AuthButton.tsx",
+    "frontend/src/components/auth/ProfileSetupModal.tsx",
+    "frontend/src/components/brand/Wordmark.tsx",
+    "frontend/src/components/checkout/DemoPaymentStep.tsx",
+    "frontend/src/components/checkout/OrderConfirmation.tsx",
+    "frontend/src/components/commerce/AddToCartButton.tsx",
+    "frontend/src/components/commerce/ProductCard.tsx",
+    "frontend/src/components/commerce/WishlistToggle.tsx",
+    "frontend/src/components/common/SectionHeading.tsx",
+    "frontend/src/components/home/CategoryTiles.tsx",
+    "frontend/src/components/home/DiscountStrip.tsx",
+    "frontend/src/components/home/FeaturedProducts.tsx",
+    "frontend/src/components/home/Hero.tsx",
+    "frontend/src/components/home/NewsletterSignup.tsx",
+    "frontend/src/components/home/SizeGuideCallout.tsx",
+    "frontend/src/components/layout/AppLayout.tsx",
+    "frontend/src/components/layout/Footer.tsx",
+    "frontend/src/components/layout/HeaderNav.tsx",
+    "frontend/src/components/product/ImageGallery.tsx",
+    "frontend/src/components/product/ReviewsPanel.tsx",
+    "frontend/src/components/product/SizeGuideModal.tsx",
+    "frontend/src/components/product/SizeSelector.tsx",
+    "frontend/src/components/shop/ShopFilters.tsx",
+    "frontend/src/components/shop/ShopSearch.tsx",
+    "frontend/src/data/sampleCatalog.ts",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/hooks/useUserProfile.ts",
+    "frontend/src/index.css",
+    "frontend/src/lib/catalog.ts",
+    "frontend/src/lib/filtering.ts",
+    "frontend/src/lib/seo.ts",
+    "frontend/src/lib/validation.ts",
+    "frontend/src/main.tsx",
+    "frontend/src/pages/AboutPage.tsx",
+    "frontend/src/pages/AuthPage.tsx",
+    "frontend/src/pages/CartPage.tsx",
+    "frontend/src/pages/CheckoutPage.tsx",
+    "frontend/src/pages/ContactPage.tsx",
+    "frontend/src/pages/HomePage.tsx",
+    "frontend/src/pages/ProductDetailPage.tsx",
+    "frontend/src/pages/ShopPage.tsx",
+    "frontend/src/utils/urlParams.ts",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

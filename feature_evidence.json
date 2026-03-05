@@ -1,0 +1,304 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-create-the-upolis-app-information-architecture-and-client-side-routing-for-these-pages-home-shop-product-detail-about-us-contact-us-login-signup-cart-checkout",
+      "featureTitle": "Create the Upolis app information architecture and client-side routing for these pages: Home, Shop, Product Detail, About Us, Contact Us, Login/Signup, Cart, Checkout.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/layout/AppLayout.tsx",
+        "frontend/src/components/layout/Footer.tsx",
+        "frontend/src/components/layout/HeaderNav.tsx",
+        "frontend/src/pages/AboutPage.tsx",
+        "frontend/src/pages/AuthPage.tsx",
+        "frontend/src/pages/CartPage.tsx",
+        "frontend/src/pages/CheckoutPage.tsx",
+        "frontend/src/pages/ContactPage.tsx",
+        "frontend/src/pages/HomePage.tsx",
+        "frontend/src/pages/ProductDetailPage.tsx",
+        "frontend/src/pages/ShopPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-a-coherent-premium-minimal-masculine-visual-theme-for-upolis-and-apply-it-consistently-across-all-pages-dark-ui-clean-spacing-bold-brand-wordmark-subtle-motion",
+      "featureTitle": "Implement a coherent, premium, minimal, masculine visual theme for Upolis and apply it consistently across all pages (dark UI, clean spacing, bold brand wordmark, subtle motion).",
+      "files": [
+        "frontend/src/components/commerce/ProductCard.tsx",
+        "frontend/src/components/common/SectionHeading.tsx",
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-sample-product-catalog-data-for-men-s-clothing-shirts-t-shirts-jeans-jackets-including-id-slug-name-category-description-price-sizes-available-images-and-optional-discount-offer-fields",
+      "featureTitle": "Add sample product catalog data for men’s clothing (shirts, t-shirts, jeans, jackets) including: id/slug, name, category, description, price, sizes available, images, and optional discount/offer fields.",
+      "files": [
+        "frontend/src/data/sampleCatalog.ts",
+        "frontend/src/lib/catalog.ts"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-the-home-page-with-hero-banner-brand-tagline-discount-banner-offer-strip-featured-products-category-tiles-size-guide-callout-newsletter-signup-and-footer",
+      "featureTitle": "Build the Home page with: hero banner + brand tagline, discount banner/offer strip, featured products, category tiles, size guide callout, newsletter signup, and footer.",
+      "files": [
+        "frontend/src/components/home/CategoryTiles.tsx",
+        "frontend/src/components/home/DiscountStrip.tsx",
+        "frontend/src/components/home/FeaturedProducts.tsx",
+        "frontend/src/components/home/Hero.tsx",
+        "frontend/src/components/home/NewsletterSignup.tsx",
+        "frontend/src/components/home/SizeGuideCallout.tsx",
+        "frontend/src/pages/HomePage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-the-shop-page-with-a-product-grid-and-functional-client-side-filters-for-price-range-size-and-category-plus-product-search",
+      "featureTitle": "Build the Shop page with a product grid and functional client-side filters for price range, size, and category, plus product search.",
+      "files": [
+        "frontend/src/components/shop/ShopFilters.tsx",
+        "frontend/src/components/shop/ShopSearch.tsx",
+        "frontend/src/lib/filtering.ts",
+        "frontend/src/pages/ShopPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-the-product-detail-page-with-an-image-gallery-size-selection-size-chart-size-guide-add-to-cart-wishlist-toggle-and-reviews-ui",
+      "featureTitle": "Build the Product Detail page with an image gallery, size selection, size chart/size guide, add-to-cart, wishlist toggle, and reviews UI.",
+      "files": [
+        "frontend/src/components/product/ImageGallery.tsx",
+        "frontend/src/components/product/ReviewsPanel.tsx",
+        "frontend/src/components/product/SizeGuideModal.tsx",
+        "frontend/src/components/product/SizeSelector.tsx",
+        "frontend/src/pages/ProductDetailPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-cart-and-checkout-flows-add-to-cart-from-shop-and-product-detail-cart-quantity-updates-removals-order-summary-and-a-demo-payment-step-stripe-or-razorpay-simulated-ui",
+      "featureTitle": "Implement Cart and Checkout flows: add to cart from Shop and Product Detail, cart quantity updates/removals, order summary, and a demo payment step (Stripe or Razorpay simulated UI).",
+      "files": [
+        "frontend/src/components/checkout/DemoPaymentStep.tsx",
+        "frontend/src/components/checkout/OrderConfirmation.tsx",
+        "frontend/src/components/commerce/AddToCartButton.tsx",
+        "frontend/src/pages/CartPage.tsx",
+        "frontend/src/pages/CheckoutPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-wishlist-functionality-tied-to-the-authenticated-user-users-can-add-remove-products-from-wishlist-and-view-wishlist-state-across-the-app",
+      "featureTitle": "Add Wishlist functionality tied to the authenticated user: users can add/remove products from wishlist and view wishlist state across the app.",
+      "files": [
+        "frontend/src/components/commerce/ProductCard.tsx",
+        "frontend/src/components/commerce/WishlistToggle.tsx",
+        "frontend/src/pages/ProductDetailPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-8"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-login-signup-using-internet-identity-and-connect-authentication-state-to-protected-actions-e-g-wishlist-persistence-posting-reviews-placing-an-order",
+      "featureTitle": "Implement Login/Signup using Internet Identity and connect authentication state to protected actions (e.g., wishlist persistence, posting reviews, placing an order).",
+      "files": [
+        "frontend/src/components/auth/AuthButton.tsx",
+        "frontend/src/components/auth/ProfileSetupModal.tsx",
+        "frontend/src/components/layout/HeaderNav.tsx",
+        "frontend/src/hooks/useUserProfile.ts",
+        "frontend/src/pages/AuthPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-9"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-about-us-page-content-for-the-brand-story-of-upolis-in-a-concise-premium-tone-and-matching-layout-style",
+      "featureTitle": "Create About Us page content for the brand story of Upolis in a concise, premium tone and matching layout style.",
+      "files": [
+        "frontend/src/pages/AboutPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-10"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-contact-us-page-with-a-functional-contact-form-client-side-validation-and-a-map-placeholder-section-non-interactive",
+      "featureTitle": "Create Contact Us page with a functional contact form (client-side validation) and a map placeholder section (non-interactive).",
+      "files": [
+        "frontend/src/lib/validation.ts",
+        "frontend/src/pages/ContactPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-11"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-seo-friendly-structure-per-page-titles-and-meta-descriptions-semantic-headings-and-accessible-navigation-components",
+      "featureTitle": "Add SEO-friendly structure: per-page titles and meta descriptions, semantic headings, and accessible navigation/components.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/index.css",
+        "frontend/src/lib/seo.ts",
+        "frontend/src/pages/AboutPage.tsx",
+        "frontend/src/pages/AuthPage.tsx",
+        "frontend/src/pages/CartPage.tsx",
+        "frontend/src/pages/CheckoutPage.tsx",
+        "frontend/src/pages/ContactPage.tsx",
+        "frontend/src/pages/HomePage.tsx",
+        "frontend/src/pages/ProductDetailPage.tsx",
+        "frontend/src/pages/ShopPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-12"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-use-the-provided-brand-slogan-and-implement-a-simple-bold-wordmark-treatment-for-upolis-and-include-a-basic-u-monogram-concept-in-the-ui-as-a-static-asset",
+      "featureTitle": "Use the provided brand slogan and implement a simple, bold wordmark treatment for “Upolis”, and include a basic “U” monogram concept in the UI (as a static asset).",
+      "files": [
+        "frontend/src/components/brand/Wordmark.tsx",
+        "frontend/src/components/home/Hero.tsx",
+        "frontend/src/components/layout/Footer.tsx",
+        "frontend/src/components/layout/HeaderNav.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-13"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

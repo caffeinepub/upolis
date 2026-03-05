@@ -1,0 +1,183 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Build a modern, premium, mobile-friendly e-commerce website for the men’s clothing brand “Upolis” with a dark, minimal, masculine design and core shopping flows (browse, product detail, cart/checkout), plus wishlist, search, newsletter, and demo payments.",
+  "architectural_notes": [
+    "Brand: Upolis; style: minimal, classy, premium, masculine; audience: men 18–35",
+    "UI theme: dark (black/charcoal/white accents); clean product cards; bold Upolis typography; smooth animations; fully responsive/mobile-first",
+    "Suggested palette: #000000, #1A1A1A, #B3B3B3, #FFFFFF, accent #3A4A5A",
+    "Suggested fonts: Headings Bebas Neue or Montserrat Extra Bold; Body Inter or Poppins",
+    "Tech direction: React + Tailwind for frontend; backend optional; payments demo via Razorpay/Stripe"
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Minimal shield-like 'U' monogram mark in white on transparent background (upolis-monogram.dim_512x512.png)\n- Wide dark hero banner with subtle fabric/texture and minimal lighting, no text (upolis-hero-banner.dim_1920x800.png)",
+  "existing_features": [
+    {
+      "id": "feature-create-the-upolis-app-information-architecture-and-client-side-routing-for-these-pages-home-shop-product-detail-about-us-contact-us-login-signup-cart-checkout",
+      "title": "Create the Upolis app information architecture and client-side routing for these pages: Home, Shop, Product Detail, About Us, Contact Us, Login/Signup, Cart, Checkout.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-coherent-premium-minimal-masculine-visual-theme-for-upolis-and-apply-it-consistently-across-all-pages-dark-ui-clean-spacing-bold-brand-wordmark-subtle-motion",
+      "title": "Implement a coherent, premium, minimal, masculine visual theme for Upolis and apply it consistently across all pages (dark UI, clean spacing, bold brand wordmark, subtle motion).",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-sample-product-catalog-data-for-men-s-clothing-shirts-t-shirts-jeans-jackets-including-id-slug-name-category-description-price-sizes-available-images-and-optional-discount-offer-fields",
+      "title": "Add sample product catalog data for men’s clothing (shirts, t-shirts, jeans, jackets) including: id/slug, name, category, description, price, sizes available, images, and optional discount/offer fields.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-the-home-page-with-hero-banner-brand-tagline-discount-banner-offer-strip-featured-products-category-tiles-size-guide-callout-newsletter-signup-and-footer",
+      "title": "Build the Home page with: hero banner + brand tagline, discount banner/offer strip, featured products, category tiles, size guide callout, newsletter signup, and footer.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-the-shop-page-with-a-product-grid-and-functional-client-side-filters-for-price-range-size-and-category-plus-product-search",
+      "title": "Build the Shop page with a product grid and functional client-side filters for price range, size, and category, plus product search.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-the-product-detail-page-with-an-image-gallery-size-selection-size-chart-size-guide-add-to-cart-wishlist-toggle-and-reviews-ui",
+      "title": "Build the Product Detail page with an image gallery, size selection, size chart/size guide, add-to-cart, wishlist toggle, and reviews UI.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-cart-and-checkout-flows-add-to-cart-from-shop-and-product-detail-cart-quantity-updates-removals-order-summary-and-a-demo-payment-step-stripe-or-razorpay-simulated-ui",
+      "title": "Implement Cart and Checkout flows: add to cart from Shop and Product Detail, cart quantity updates/removals, order summary, and a demo payment step (Stripe or Razorpay simulated UI).",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-wishlist-functionality-tied-to-the-authenticated-user-users-can-add-remove-products-from-wishlist-and-view-wishlist-state-across-the-app",
+      "title": "Add Wishlist functionality tied to the authenticated user: users can add/remove products from wishlist and view wishlist state across the app.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-login-signup-using-internet-identity-and-connect-authentication-state-to-protected-actions-e-g-wishlist-persistence-posting-reviews-placing-an-order",
+      "title": "Implement Login/Signup using Internet Identity and connect authentication state to protected actions (e.g., wishlist persistence, posting reviews, placing an order).",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-about-us-page-content-for-the-brand-story-of-upolis-in-a-concise-premium-tone-and-matching-layout-style",
+      "title": "Create About Us page content for the brand story of Upolis in a concise, premium tone and matching layout style.",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-contact-us-page-with-a-functional-contact-form-client-side-validation-and-a-map-placeholder-section-non-interactive",
+      "title": "Create Contact Us page with a functional contact form (client-side validation) and a map placeholder section (non-interactive).",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-seo-friendly-structure-per-page-titles-and-meta-descriptions-semantic-headings-and-accessible-navigation-components",
+      "title": "Add SEO-friendly structure: per-page titles and meta descriptions, semantic headings, and accessible navigation/components.",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-use-the-provided-brand-slogan-and-implement-a-simple-bold-wordmark-treatment-for-upolis-and-include-a-basic-u-monogram-concept-in-the-ui-as-a-static-asset",
+      "title": "Use the provided brand slogan and implement a simple, bold wordmark treatment for “Upolis”, and include a basic “U” monogram concept in the UI (as a static asset).",
+      "reqIds": [
+        "REQ-13"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Create site pages: Home, Shop (filters), Product Detail, About, Contact (form + map placeholder), Login/Signup, Cart, Checkout",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Implement core e-commerce features: product grid, product detail gallery, size chart/guide, add to cart, cart management, checkout flow",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Add wishlist and product search",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Add discount banner/offers and newsletter signup",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Add demo payment integration (Razorpay or Stripe)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Provide SEO-friendly structure and sample product data (shirts, t-shirts, jeans, jackets)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Deliver full pages using React with Tailwind (responsive + smooth animations/hover effects)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "Provide logo idea and brand slogan for Upolis",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-22",
+      "summary": "Persist core commerce state in the Motoko backend actor: product catalog read APIs, user cart, wishlist, reviews, and demo orders; ensure data survives page reloads for authenticated users.",
+      "reqIds": [
+        "REQ-14"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Upolis",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}
